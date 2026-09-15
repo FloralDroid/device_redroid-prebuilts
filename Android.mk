@@ -103,10 +103,12 @@ $(foreach lib,$(libs),\
 
 
 ## VA
+ifneq (,$(filter $(TARGET_ARCH),x86 x86_64))
 ifeq (,$(filter $(PLATFORM_VERSION), 15 16))
 va_libs := libva.so.2 libva-drm.so.2
 $(foreach lib,$(va_libs),\
     $(eval $(call define-redroid-prebuilt-lib,$(lib),$(lib),,,,$(drv_libs) $(drm_libs))))
+endif
 endif
 
 
@@ -119,17 +121,15 @@ $(foreach lib,$(llvm_libs),\
 
 # Vulkan
 vulkan_libs := $(shell cd $(LOCAL_PATH)/prebuilts/$(TARGET_ARCH)/lib/hw && find * -name 'libvulkan_*.so' -type f)
+define redroid-vulkan-deps
+$(ndk_libs_cxx:%=%_p) libdrm.so.2 $(if $(filter libvulkan_radeon.so,$1),libdrm_amdgpu.so.1)
+endef
 $(foreach lib,$(vulkan_libs),\
-	$(eval $(call define-redroid-prebuilt-lib,$(lib:libvulkan_%.so=vulkan.%),,hw/$(lib),hw,,$(ndk_libs_cxx:%=%_p))))
+	$(eval $(call define-redroid-prebuilt-lib,$(lib:libvulkan_%.so=vulkan.%),,hw/$(lib),hw,,$(call redroid-vulkan-deps,$(lib)))))
 
 
 # minigbm gralloc
 $(eval $(call define-redroid-prebuilt-lib,gralloc.cros,,hw/gralloc.cros.so,hw))
-
-
-# gralloc.gbm is built from the FloralDroid source fork. Keep the binary in
-# this repository only as a historical recovery artifact.
-
 
 # redroid audio
 $(eval $(call define-redroid-prebuilt-lib,audio.primary.redroid,,hw/audio.primary.redroid.so,hw))
@@ -174,10 +174,12 @@ include $$(BUILD_PREBUILT)
 endef
 
 # vaapi
+ifneq (,$(filter $(TARGET_ARCH),x86 x86_64))
 ifeq (,$(filter $(PLATFORM_VERSION), 15 16))
 bins:=avcenc h264encode hevcencode jpegenc vp8enc vp9enc vainfo
 $(foreach i,$(bins),\
     $(eval $(call define-redroid-prebuilt-bin,$(i),$(va_libs))))
+endif
 endif
 
 $(eval $(call define-redroid-prebuilt-bin,uinputd,$(evdev_libs),uinputd/uinputd.rc))

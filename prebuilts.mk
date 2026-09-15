@@ -1,15 +1,7 @@
 PRODUCT_PACKAGES += \
     amdgpu.ids.redroid \
-    libgallium_dri \
-    libglapi \
-    libEGL_mesa \
-    libGLESv1_CM_mesa \
-    libGLESv2_mesa \
-    vulkan.broadcom \
-    vulkan.freedreno \
     vulkan.radeon \
     vulkan.virtio \
-    vulkan.lvp \
     vulkan.nouveau \
     uinputd \
     vncserver
@@ -19,7 +11,3 @@ PRODUCT_PACKAGES += \
 ifneq ($(REDROID_USE_FLORAL_HWC),true)
 PRODUCT_PACKAGES += hwcomposer.redroid
 endif
-
-
-# vaapi
-PRODUCT_PACKAGES += avcenc h264encode hevcencode jpegenc vp8enc vp9enc vainfo

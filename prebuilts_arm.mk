@@ -1,2 +1,4 @@
 PRODUCT_PACKAGES += \
-    vulkan.panfrost \
+    vulkan.broadcom \
+    vulkan.freedreno \
+    vulkan.panfrost

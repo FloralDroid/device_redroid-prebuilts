@@ -29,18 +29,15 @@ cc_defaults {
 cc_prebuilt_library_shared {
     name: "libfloral_drm_prebuilt",
     defaults: ["floral_redroid_graphics_prebuilt_defaults"],
+    enabled: false,
     arch: {
         x86_64: {
+            enabled: true,
             srcs: ["prebuilts/x86_64/lib/libdrm.so.2.4.0"],
         },
         x86: {
+            enabled: true,
             srcs: ["prebuilts/x86/lib/libdrm.so.2.4.0"],
-        },
-        arm64: {
-            srcs: ["prebuilts/aarch64/lib/libdrm.so.2.4.0"],
-        },
-        arm: {
-            srcs: ["prebuilts/arm/lib/libdrm.so.2.4.0"],
         },
     },
 }
@@ -48,18 +45,15 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libfloral_va_prebuilt",
     defaults: ["floral_redroid_graphics_prebuilt_defaults"],
+    enabled: false,
     arch: {
         x86_64: {
+            enabled: true,
             srcs: ["prebuilts/x86_64/lib/libva.so.2.2100.0"],
         },
         x86: {
+            enabled: true,
             srcs: ["prebuilts/x86/lib/libva.so.2.2100.0"],
-        },
-        arm64: {
-            srcs: ["prebuilts/aarch64/lib/libva.so.2.2100.0"],
-        },
-        arm: {
-            srcs: ["prebuilts/arm/lib/libva.so.2.2100.0"],
         },
     },
 }
@@ -67,18 +61,15 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libfloral_va_drm_prebuilt",
     defaults: ["floral_redroid_graphics_prebuilt_defaults"],
+    enabled: false,
     arch: {
         x86_64: {
+            enabled: true,
             srcs: ["prebuilts/x86_64/lib/libva-drm.so.2.2100.0"],
         },
         x86: {
+            enabled: true,
             srcs: ["prebuilts/x86/lib/libva-drm.so.2.2100.0"],
-        },
-        arm64: {
-            srcs: ["prebuilts/aarch64/lib/libva-drm.so.2.2100.0"],
-        },
-        arm: {
-            srcs: ["prebuilts/arm/lib/libva-drm.so.2.2100.0"],
         },
     },
 }
