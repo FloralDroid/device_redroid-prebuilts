@@ -121,6 +121,9 @@ $(foreach lib,$(llvm_libs),\
 
 # Vulkan
 vulkan_libs := $(shell cd $(LOCAL_PATH)/prebuilts/$(TARGET_ARCH)/lib/hw && find * -name 'libvulkan_*.so' -type f)
+vulkan_source_libs := $(patsubst swrast,lvp,$(BOARD_MESA3D_VULKAN_DRIVERS))
+vulkan_source_libs := $(patsubst amd,radeon,$(vulkan_source_libs))
+vulkan_libs := $(filter-out $(vulkan_source_libs:%=libvulkan_%.so),$(vulkan_libs))
 define redroid-vulkan-deps
 $(ndk_libs_cxx:%=%_p) libdrm.so.2 $(if $(filter libvulkan_radeon.so,$1),libdrm_amdgpu.so.1)
 endef
